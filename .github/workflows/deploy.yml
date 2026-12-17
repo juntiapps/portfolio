@@ -1,0 +1,17 @@
+name: Auto Deploy Portfolio
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch: # Agar bisa dijalankan manual lewat tab Actions di GitHub
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - name: Pull & Pastikan Container Aktif
+        run: |
+          cd /opt/stacks/portfolio
+          git pull origin main
+          docker compose up -d
+          curl -fsS -I http://192.168.1.200:8080 | head -n 1
